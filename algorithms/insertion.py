@@ -1,6 +1,5 @@
 def insertion_sort(arr):
     a = arr.copy()
-
     steps = []
     comparisons = 0
     swaps = 0
@@ -9,19 +8,17 @@ def insertion_sort(arr):
         key = a[i]
         j = i - 1
 
-        while j >= 0 and a[j] > key:
+        while j >= 0:
             comparisons += 1
-            a[j + 1] = a[j]
-            swaps += 1
-            j -= 1
-            steps.append(a.copy())
+            if a[j] > key:
+                a[j + 1] = a[j]
+                swaps += 1
+                j -= 1
+                steps.append(a.copy())
+            else:
+                break
 
         a[j + 1] = key
         steps.append(a.copy())
 
-    return {
-        "sorted_array": a,
-        "steps": steps,
-        "comparisons": comparisons,
-        "swaps": swaps
-    }
+    return steps, comparisons, swaps

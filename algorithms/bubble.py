@@ -4,6 +4,7 @@ def bubble_sort(arr):
     steps = []
     comparisons = 0
     swaps = 0
+
     for i in range(n):
         for j in range(0, n - i - 1):
             comparisons += 1
@@ -11,9 +12,5 @@ def bubble_sort(arr):
                 a[j], a[j + 1] = a[j + 1], a[j]
                 swaps += 1
                 steps.append(a.copy())
-    return {
-        "sorted_array": a,
-        "steps": steps,
-        "comparisons": comparisons,
-        "swaps": swaps
-    }
+
+    return steps, comparisons, swaps

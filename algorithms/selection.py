@@ -1,7 +1,6 @@
 def selection_sort(arr):
     a = arr.copy()
     n = len(a)
-
     steps = []
     comparisons = 0
     swaps = 0
@@ -17,10 +16,5 @@ def selection_sort(arr):
             a[i], a[min_idx] = a[min_idx], a[i]
             swaps += 1
             steps.append(a.copy())
-            
-    return {
-        "sorted_array": a,
-        "steps": steps,
-        "comparisons": comparisons,
-        "swaps": swaps
-    }
+
+    return steps, comparisons, swaps
