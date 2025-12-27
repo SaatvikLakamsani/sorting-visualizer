@@ -1,8 +1,8 @@
 def insertion_sort(arr):
     a = arr.copy()
-    steps = []
-    comparisons = 0
+    steps = [a.copy()]
     swaps = 0
+    comparisons = 0
 
     for i in range(1, len(a)):
         key = a[i]
@@ -21,4 +21,4 @@ def insertion_sort(arr):
         a[j + 1] = key
         steps.append(a.copy())
 
-    return steps, comparisons, swaps
+    return steps, swaps, comparisons

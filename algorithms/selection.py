@@ -1,20 +1,20 @@
 def selection_sort(arr):
     a = arr.copy()
-    n = len(a)
-    steps = []
-    comparisons = 0
+    steps = [a.copy()]
     swaps = 0
+    comparisons = 0
 
-    for i in range(n):
+    n = len(a)
+    for i in range(n - 1):
         min_idx = i
         for j in range(i + 1, n):
             comparisons += 1
             if a[j] < a[min_idx]:
                 min_idx = j
 
-        if min_idx != i:
-            a[i], a[min_idx] = a[min_idx], a[i]
-            swaps += 1
-            steps.append(a.copy())
+        # count swap even if i == min_idx
+        a[i], a[min_idx] = a[min_idx], a[i]
+        swaps += 1
+        steps.append(a.copy())
 
-    return steps, comparisons, swaps
+    return steps, swaps, comparisons
